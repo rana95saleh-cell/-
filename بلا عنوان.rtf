@@ -1,0 +1,641 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;}
+{\colortbl;\red255\green255\blue255;\red255\green255\blue255;\red252\green68\blue40;}
+{\*\expandedcolortbl;;\cssrgb\c100000\c100000\c100000;\cssrgb\c100000\c36078\c20000;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww34000\viewh18740\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \cb2 \expnd0\expndtw0\kerning0
+import \{ useState, useEffect \} from "react";\cb1 \
+\
+\cb2 // \uc0\u9472 \u9472  Data \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \cb1 \
+\cb2 const BRANCHES = [\cb1 \
+\cb2 \'a0 \{ id:1,\'a0 name:"Kingdom Tower",\'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:2,\'a0 name:"Moon Tower",\'a0\'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:3,\'a0 name:"Al Nakheel",\'a0\'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:4,\'a0 name:"Nawaf Square",\'a0\'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:5,\'a0 name:"Hamad Tower",\'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:6,\'a0 name:"City Centre",\'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:7,\'a0 name:"East Blvd",\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:8,\'a0 name:"Fazarri Sq",\'a0\'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:9,\'a0 name:"KAFD",\'a0\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:10, name:"Narjis View",\'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:11, name:"Paramount Hub",\'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:12, name:"Rubeen",\'a0\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:13, name:"Spaces DQ",\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:14, name:"Spaces Riyadh Park",\'a0\'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:15, name:"Spaces The Front",\'a0\'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:16, name:"Spring Plaza",\'a0\'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:17, name:"Tamkeen",\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:18, name:"The Esplanade",\'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:19, name:"The Zone",\'a0\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:20, name:"Wurud Station",\'a0 \'a0 \'a0 \'a0 city:"\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",\'a0 region:"riyadh" \},\cb1 \
+\cb2 \'a0 \{ id:21, name:"Tabuk Park",\'a0\'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1578 \u1576 \u1608 \u1603 ",\'a0 \'a0 region:"tabuk"\'a0 \},\cb1 \
+\cb2 \'a0 \{ id:22, name:"The Quartz",\'a0\'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1580 \u1583 \u1577 ",\'a0\'a0 \'a0 region:"jeddah" \},\cb1 \
+\cb2 \'a0 \{ id:23, name:"Zahran",\'a0\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 city:"\uc0\u1580 \u1583 \u1577 ",\'a0\'a0 \'a0 region:"jeddah" \},\cb1 \
+\cb2 \'a0 \{ id:24, name:"Al Rashed Towers",\'a0\'a0 \'a0 city:"\uc0\u1575 \u1604 \u1582 \u1576 \u1585 ",\'a0\'a0 region:"east"\'a0\'a0 \},\cb1 \
+\cb2 \'a0 \{ id:25, name:"Spaces Ajdan Walk",\'a0 \'a0 city:"\uc0\u1575 \u1604 \u1582 \u1576 \u1585 ",\'a0\'a0 region:"east"\'a0\'a0 \},\cb1 \
+\cb2 \'a0 \{ id:26, name:"Business Quarter",\'a0\'a0 \'a0 city:"\uc0\u1575 \u1604 \u1583 \u1605 \u1575 \u1605 ",\'a0 region:"east"\'a0\'a0 \},\cb1 \
+\cb2 \'a0 \{ id:27, name:"Novotel Business Park",city:"\uc0\u1575 \u1604 \u1583 \u1605 \u1575 \u1605 ",\'a0 region:"east"\'a0\'a0 \},\cb1 \
+\cb2 \'a0 \{ id:28, name:"Business District 2",\'a0 city:"\uc0\u1575 \u1604 \u1580 \u1576 \u1610 \u1604 ",\'a0 region:"east"\'a0\'a0 \},\cb1 \
+\cb2 ];\cb1 \
+\
+\cb2 const DAYS_S = ["\uc0\u1571 \u1581 ","\u1573 \u1579 ","\u1579 \u1604 ","\u1571 \u1585 ","\u1582 \u1605 "];\cb1 \
+\cb2 const DAYS_F = ["\uc0\u1575 \u1604 \u1571 \u1581 \u1583 ","\u1575 \u1604 \u1575 \u1579 \u1606 \u1610 \u1606 ","\u1575 \u1604 \u1579 \u1604 \u1575 \u1579 \u1575 \u1569 ","\u1575 \u1604 \u1571 \u1585 \u1576 \u1593 \u1575 \u1569 ","\u1575 \u1604 \u1582 \u1605 \u1610 \u1587 "];\cb1 \
+\cb2 const MONTHS_AR = ["\uc0\u1610 \u1606 \u1575 \u1610 \u1585 ","\u1601 \u1576 \u1585 \u1575 \u1610 \u1585 ","\u1605 \u1575 \u1585 \u1587 ","\u1571 \u1576 \u1585 \u1610 \u1604 ","\u1605 \u1575 \u1610 \u1608 ","\u1610 \u1608 \u1606 \u1610 \u1608 ","\u1610 \u1608 \u1604 \u1610 \u1608 ","\u1571 \u1594 \u1587 \u1591 \u1587 ","\u1587 \u1576 \u1578 \u1605 \u1576 \u1585 ","\u1571 \u1603 \u1578 \u1608 \u1576 \u1585 ","\u1606 \u1608 \u1601 \u1605 \u1576 \u1585 ","\u1583 \u1610 \u1587 \u1605 \u1576 \u1585 "];\cb1 \
+\cb2 const CITIES = ["\uc0\u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ","\u1578 \u1576 \u1608 \u1603 ","\u1580 \u1583 \u1577 ","\u1575 \u1604 \u1582 \u1576 \u1585 ","\u1575 \u1604 \u1583 \u1605 \u1575 \u1605 ","\u1575 \u1604 \u1580 \u1576 \u1610 \u1604 "];\cb1 \
+\cb2 const REGIONS = [\{id:"all",label:"\uc0\u55356 \u57101  \u1575 \u1604 \u1603 \u1604 "\},\{id:"riyadh",label:"\u55356 \u57305 \u65039  \u1575 \u1604 \u1585 \u1610 \u1575 \u1590 "\},\{id:"jeddah",label:"\u55356 \u57098  \u1580 \u1583 \u1577 "\},\{id:"east",label:"\u9889  \u1575 \u1604 \u1588 \u1585 \u1602 \u1610 \u1577 "\},\{id:"tabuk",label:"\u55356 \u57141  \u1578 \u1576 \u1608 \u1603 "\}];\cb1 \
+\
+\cb2 const STATUS_OPT = [\cb1 \
+\cb2 \'a0 \{id:"none",\'a0 \'a0 \'a0 \'a0 label:"\'97",\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 color:"#888",\'a0\'a0 bg:"#f3f4f6", dot:"#ccc"\},\cb1 \
+\cb2 \'a0 \{id:"stable",\'a0 \'a0 \'a0 label:"\uc0\u9989  \u1605 \u1587 \u1578 \u1602 \u1585 ",\'a0 \'a0 \'a0 \'a0 color:"#166534",bg:"#dcfce7", dot:"#22c55e"\},\cb1 \
+\cb2 \'a0 \{id:"restructure", label:"\uc0\u55357 \u56580  \u1573 \u1593 \u1575 \u1583 \u1577  \u1607 \u1610 \u1603 \u1604 \u1577 ", color:"#7c2d12",bg:"#ffedd5", dot:"#f97316"\},\cb1 \
+\cb2 ];\cb1 \
+\
+\cb2 const DEFAULT_TASKS = [\cb1 \
+\pard\pardeftab720\rtlpar\qr\partightenfactor0
+\cf0 \cb2 \'a0 "\uc0\u55357 \u56522  \u1605 \u1578 \u1575 \u1576 \u1593 \u1577  \u1587 \u1606 \u1578 \u1585  \u1585 \u1610 \u1576 \u1608 \u1585 \u1578 ",\cb1 \
+\cb2 \'a0 "\uc0\u55357 \u56580  \u1605 \u1578 \u1575 \u1576 \u1593 \u1577  \u1573 \u1593 \u1575 \u1583 \u1577  \u1575 \u1604 \u1607 \u1610 \u1603 \u1604 \u1577 ",\cb1 \
+\cb2 \'a0 "\uc0\u55357 \u56421  \u1605 \u1578 \u1575 \u1576 \u1593 \u1577  \u1581 \u1590 \u1608 \u1585  \u1575 \u1604 \u1605 \u1608 \u1592 \u1601 \u1610 \u1606 ",\cb1 \
+\cb2 \'a0 "\uc0\u9989  \u1601 \u1581 \u1589  \u1587 \u1578 \u1575 \u1606 \u1583 \u1585  IWG \u1608 \u1606 \u1592 \u1575 \u1601 \u1577  \u1575 \u1604 \u1601 \u1585 \u1593 ",\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb2 ];\cb1 \
+\
+\cb2 const MOTIVATIONS = [\cb1 \
+\pard\pardeftab720\rtlpar\qr\partightenfactor0
+\cf0 \cb2 \'a0 "\uc0\u1575 \u1604 \u1602 \u1575 \u1574 \u1583  \u1575 \u1604 \u1581 \u1602 \u1610 \u1602 \u1610  \u1604 \u1575  \u1610 \u1615 \u1608 \u1602 \u1601 \u1607  \u1575 \u1604 \u1590 \u1594 \u1591 \u1548  \u1576 \u1604  \u1610 \u1589 \u1606 \u1593  \u1605 \u1606 \u1607  \u1602 \u1608 \u1577  \u55357 \u56490 ",\cb1 \
+\cb2 \'a0 "\uc0\u1603 \u1604  \u1601 \u1585 \u1593  \u1578 \u1586 \u1608 \u1585 \u1607  \u1607 \u1608  \u1575 \u1587 \u1578 \u1579 \u1605 \u1575 \u1585  \u1601 \u1610  \u1575 \u1604 \u1606 \u1580 \u1575 \u1581  \u55356 \u57286 ",\cb1 \
+\cb2 \'a0 "\uc0\u1575 \u1604 \u1578 \u1605 \u1610 \u1586  \u1593 \u1575 \u1583 \u1577 \u1548  \u1608 \u1575 \u1604 \u1573 \u1578 \u1602 \u1575 \u1606  \u1571 \u1587 \u1604 \u1608 \u1576  \u1581 \u1610 \u1575 \u1577  \u11088 ",\cb1 \
+\cb2 \'a0 "\uc0\u1575 \u1604 \u1589 \u1576 \u1575 \u1581  \u1575 \u1604 \u1580 \u1583 \u1610 \u1583  \u1601 \u1585 \u1589 \u1577  \u1580 \u1583 \u1610 \u1583 \u1577  \u1604 \u1578 \u1589 \u1606 \u1593  \u1575 \u1604 \u1601 \u1585 \u1602  \u55356 \u57093 ",\cb1 \
+\cb2 \'a0 "\uc0\u1602 \u1575 \u1574 \u1583  \u1610 \u1615 \u1604 \u1607 \u1605  \u1601 \u1585 \u1610 \u1602 \u1607  \u1571 \u1602 \u1608 \u1609  \u1605 \u1606  \u1605 \u1574 \u1577  \u1605 \u1583 \u1610 \u1585  \u55357 \u56960 ",\cb1 \
+\cb2 \'a0 "\uc0\u1575 \u1604 \u1606 \u1580 \u1575 \u1581  \u1604 \u1610 \u1587  \u1581 \u1592 \u1575 \u1611 \u1548  \u1607 \u1608  \u1606 \u1578 \u1610 \u1580 \u1577  \u1593 \u1605 \u1604  \u1605 \u1578 \u1608 \u1575 \u1589 \u1604  \u55356 \u57263 ",\cb1 \
+\cb2 \'a0 "\uc0\u1603 \u1604  \u1578 \u1581 \u1583 \u1613 \u1617  \u1578 \u1578 \u1580 \u1575 \u1608 \u1586 \u1607  \u1610 \u1580 \u1593 \u1604 \u1603  \u1571 \u1602 \u1608 \u1609  \u1605 \u1606  \u1575 \u1604 \u1571 \u1605 \u1587  \u55357 \u56481 ",\cb1 \
+\cb2 \'a0 "\uc0\u1575 \u1604 \u1601 \u1585 \u1608 \u1593  \u1575 \u1604 \u1605 \u1605 \u1578 \u1575 \u1586 \u1577  \u1578 \u1576 \u1583 \u1571  \u1576 \u1605 \u1583 \u1610 \u1585  \u1575 \u1587 \u1578 \u1579 \u1606 \u1575 \u1574 \u1610  \u55356 \u57119 ",\cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb2 ];\cb1 \
+\
+\cb2 const save = (k,v)=>\{ try\{localStorage.setItem(k,JSON.stringify(v));\}catch\{\} \};\cb1 \
+\cb2 const load = (k,fb)=>\{ try\{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;\}catch\{return fb;\} \};\cb1 \
+\
+\cb2 // \uc0\u9472 \u9472  Hijri conversion (approximate) \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \cb1 \
+\cb2 function toHijri(date) \{\cb1 \
+\cb2 \'a0 const jd = Math.floor((14+date.getMonth()+1)/12);\cb1 \
+\cb2 \'a0 const y = date.getFullYear() + 4800 - jd;\cb1 \
+\cb2 \'a0 const m = date.getMonth()+1 + 12*jd - 3;\cb1 \
+\cb2 \'a0 let jdn = date.getDate() + Math.floor((153*m+2)/5) + 365*y + Math.floor(y/4) - Math.floor(y/100) + Math.floor(y/400) - 32045;\cb1 \
+\cb2 \'a0 let l=jdn-1948440+10632; const n=Math.floor((l-1)/10631);\cb1 \
+\cb2 \'a0 l=l-10631*n+354; const j=Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)+Math.floor(l/5670)*Math.floor((43*l)/15238);\cb1 \
+\cb2 \'a0 l=l-Math.floor((30-j)/15)*Math.floor((17719*j)/50)-Math.floor(j/16)*Math.floor((15238*j)/43)+29;\cb1 \
+\cb2 \'a0 const hYear=19*n+j-29; const hMonth=Math.floor((24*(l-1))/709); const hDay=l-Math.floor((709*hMonth)/24);\cb1 \
+\cb2 \'a0 const hMonths=["\uc0\u1605 \u1581 \u1585 \u1605 ","\u1589 \u1601 \u1585 ","\u1585 \u1576 \u1610 \u1593  \u1575 \u1604 \u1571 \u1608 \u1604 ","\u1585 \u1576 \u1610 \u1593  \u1575 \u1604 \u1579 \u1575 \u1606 \u1610 ","\u1580 \u1605 \u1575 \u1583 \u1609  \u1575 \u1604 \u1571 \u1608 \u1604 \u1609 ","\u1580 \u1605 \u1575 \u1583 \u1609  \u1575 \u1604 \u1579 \u1575 \u1606 \u1610 \u1577 ","\u1585 \u1580 \u1576 ","\u1588 \u1593 \u1576 \u1575 \u1606 ","\u1585 \u1605 \u1590 \u1575 \u1606 ","\u1588 \u1608 \u1575 \u1604 ","\u1584 \u1608  \u1575 \u1604 \u1602 \u1593 \u1583 \u1577 ","\u1584 \u1608  \u1575 \u1604 \u1581 \u1580 \u1577 "];\cb1 \
+\cb2 \'a0 return `$\{hDay\} $\{hMonths[hMonth]\} $\{hYear\}\uc0\u1607 \u1600 `;\cb1 \
+\cb2 \}\cb1 \
+\
+\cb2 const DAYS_AR_FULL = ["\uc0\u1575 \u1604 \u1571 \u1581 \u1583 ","\u1575 \u1604 \u1575 \u1579 \u1606 \u1610 \u1606 ","\u1575 \u1604 \u1579 \u1604 \u1575 \u1579 \u1575 \u1569 ","\u1575 \u1604 \u1571 \u1585 \u1576 \u1593 \u1575 \u1569 ","\u1575 \u1604 \u1582 \u1605 \u1610 \u1587 ","\u1575 \u1604 \u1580 \u1605 \u1593 \u1577 ","\u1575 \u1604 \u1587 \u1576 \u1578 "];\cb1 \
+\
+\cb2 // \uc0\u9472 \u9472  Colors \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \cb1 \
+\cb2 const G = \{\cb1 \
+\cb2 \'a0 bg:"#f4f5f7", white:"#ffffff", border:"#e2e5ea",\cb1 \
+\cb2 \'a0 text:"#111827", sub:"#6b7280",\cb1 \
+\cb2 \'a0 accent:"#374151", accentDk:"#1f2937",\cb1 \
+\cb2 \'a0 grad:"linear-gradient(135deg,#374151 0%,#1f2937 100%)",\cb1 \
+\cb2 \'a0 gradSoft:"linear-gradient(135deg,#f9fafb 0%,#f3f4f6 100%)",\cb1 \
+\cb2 \'a0 green:"#16a34a", greenLt:"#dcfce7",\cb1 \
+\cb2 \'a0 amber:"#d97706", amberLt:"#fef3c7",\cb1 \
+\cb2 \'a0 indigo:"#4f46e5", indigoLt:"#eef2ff",\cb1 \
+\cb2 \'a0 slate:"#64748b", slateLt:"#f1f5f9",\cb1 \
+\cb2 \};\cb1 \
+\
+\cb2 export default function App() \{\cb1 \
+\cb2 \'a0 const now = new Date();\cb1 \
+\cb2 \'a0 const [tab, setTab] = useState("branches");\cb1 \
+\cb2 \'a0 const [region, setRegion] = useState("all");\cb1 \
+\cb2 \'a0 const [modal, setModal] = useState(null);\cb1 \
+\cb2 \'a0 const [activeBid, setActiveBid] = useState(null);\cb1 \
+\cb2 \'a0 const [statsView, setStatsView] = useState("month");\cb1 \
+\cb2 \'a0 const [toast, setToast] = useState("");\cb1 \
+\
+\cb2 \'a0 const [schedule,\'a0\'a0 setSchedule]\'a0\'a0 = useState(()=>load("rg5_sch",\{\}));\cb1 \
+\cb2 \'a0 const [tasks,\'a0 \'a0 \'a0 setTasks]\'a0 \'a0 \'a0 = useState(()=>\{ const s=load("rg5_tasks",null); if(s) return s; const t=\{\}; BRANCHES.forEach(b=>\{t[b.id]=DEFAULT_TASKS.map(text=>(\{text,done:false\}));\}); return t; \});\cb1 \
+\cb2 \'a0 const [challenges, setChallenges] = useState(()=>load("rg5_chal",\{\}));\cb1 \
+\cb2 \'a0 const [status,\'a0\'a0 \'a0 setStatus]\'a0\'a0 \'a0 = useState(()=>load("rg5_status",\{\}));\cb1 \
+\cb2 \'a0 const [notes,\'a0 \'a0 \'a0 setNotes]\'a0 \'a0 \'a0 = useState(()=>load("rg5_notes",\{\}));\cb1 \
+\cb2 \'a0 const [visitLog,\'a0\'a0 setVisitLog]\'a0\'a0 = useState(()=>load("rg5_vlog",[]));\cb1 \
+\cb2 \'a0 const [reminders,\'a0 setReminders]\'a0 = useState(()=>load("rg5_rem",[]));\cb1 \
+\
+\cb2 \'a0 const [newTask,\'a0 \'a0 setNewTask]\'a0 \'a0 = useState("");\cb1 \
+\cb2 \'a0 const [newChal,\'a0 \'a0 setNewChal]\'a0 \'a0 = useState("");\cb1 \
+\cb2 \'a0 const [newChalSol, setNewChalSol] = useState("");\cb1 \
+\cb2 \'a0 const [solInput,\'a0\'a0 setSolInput]\'a0\'a0 = useState(\{\});\cb1 \
+\cb2 \'a0 const [noteInput,\'a0 setNoteInput]\'a0 = useState("");\cb1 \
+\cb2 \'a0 const [newRem,\'a0\'a0 \'a0 setNewRem]\'a0\'a0 \'a0 = useState(\{title:"",date:"",time:"",hijri:false\});\cb1 \
+\
+\cb2 \'a0 const motivIdx = now.getDate() % MOTIVATIONS.length;\cb1 \
+\cb2 \'a0 const todayStr = `$\{DAYS_AR_FULL[now.getDay()]\} $\{now.getDate()\} $\{MONTHS_AR[now.getMonth()]\} $\{now.getFullYear()\}\uc0\u1605 `;\cb1 \
+\cb2 \'a0 const todayHijri = toHijri(now);\cb1 \
+\
+\cb2 \'a0 const showToast = msg=>\{ setToast(msg); setTimeout(()=>setToast(""),2000); \};\cb1 \
+\
+\cb2 \'a0 // \uc0\u9472 \u9472  updaters \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \cb1 \
+\cb2 \'a0 const upSch\'a0 = v=>\{ setSchedule(v);\'a0 \'a0 save("rg5_sch",v);\'a0 \'a0 \};\cb1 \
+\cb2 \'a0 const upT\'a0 \'a0 = v=>\{ setTasks(v);\'a0\'a0 \'a0 \'a0 save("rg5_tasks",v);\'a0 \};\cb1 \
+\cb2 \'a0 const upC\'a0 \'a0 = v=>\{ setChallenges(v);\'a0 save("rg5_chal",v);\'a0\'a0 \};\cb1 \
+\cb2 \'a0 const upSt\'a0\'a0 = v=>\{ setStatus(v);\'a0 \'a0 \'a0 save("rg5_status",v); \};\cb1 \
+\cb2 \'a0 const upN\'a0 \'a0 = v=>\{ setNotes(v);\'a0\'a0 \'a0 \'a0 save("rg5_notes",v);\'a0 \};\cb1 \
+\cb2 \'a0 const upVlog = v=>\{ setVisitLog(v);\'a0 \'a0 save("rg5_vlog",v);\'a0\'a0 \};\cb1 \
+\cb2 \'a0 const upRem\'a0 = v=>\{ setReminders(v);\'a0\'a0 save("rg5_rem",v);\'a0 \'a0 \};\cb1 \
+\
+\cb2 \'a0 const toggleDay = (bid,d)=>\{\cb1 \
+\cb2 \'a0 \'a0 const wasOn=schedule[bid]?.[d];\cb1 \
+\cb2 \'a0 \'a0 upSch(\{...schedule,[bid]:\{...(schedule[bid]||\{\}),[d]:!wasOn\}\});\cb1 \
+\cb2 \'a0 \'a0 if(!wasOn)\{ const todayDow=now.getDay(); const vd=new Date(now); vd.setDate(now.getDate()+(d-todayDow)); const ds=vd.toISOString().slice(0,10); if(!visitLog.some(v=>v.bid===bid&&v.date===ds)) upVlog([...visitLog,\{bid,date:ds\}]); \}\cb1 \
+\cb2 \'a0 \};\cb1 \
+\
+\cb2 \'a0 // visits\cb1 \
+\cb2 \'a0 const curYear=now.getFullYear(), curMonth=now.getMonth();\cb1 \
+\cb2 \'a0 const monthVisits = visitLog.filter(v=>\{ const d=new Date(v.date); return d.getFullYear()===curYear&&d.getMonth()===curMonth; \}).length;\cb1 \
+\cb2 \'a0 const yearVisits\'a0 = visitLog.filter(v=>new Date(v.date).getFullYear()===curYear).length;\cb1 \
+\cb2 \'a0 const monthlyData = MONTHS_AR.map((_,i)=>(\{ count:visitLog.filter(v=>\{ const d=new Date(v.date); return d.getFullYear()===curYear&&d.getMonth()===i; \}).length \}));\cb1 \
+\cb2 \'a0 const branchMV\'a0 \'a0 = bid=>visitLog.filter(v=>\{ const d=new Date(v.date); return v.bid===bid&&d.getFullYear()===curYear&&d.getMonth()===curMonth; \}).length;\cb1 \
+\
+\cb2 \'a0 // tasks\cb1 \
+\cb2 \'a0 const toggleTask = (bid,i)=>upT(\{...tasks,[bid]:tasks[bid].map((t,j)=>j===i?\{...t,done:!t.done\}:t)\});\cb1 \
+\cb2 \'a0 const addTask\'a0 \'a0 = bid=>\{ if(!newTask.trim()) return; upT(\{...tasks,[bid]:[...(tasks[bid]||[]),\{text:newTask.trim(),done:false\}]\}); setNewTask(""); showToast("\uc0\u9989  \u1578 \u1605 \u1578  \u1575 \u1604 \u1573 \u1590 \u1575 \u1601 \u1577 "); \};\cb1 \
+\cb2 \'a0 const delTask\'a0 \'a0 = (bid,i)=>upT(\{...tasks,[bid]:tasks[bid].filter((_,j)=>j!==i)\});\cb1 \
+\
+\cb2 \'a0 // challenges\cb1 \
+\cb2 \'a0 const addChal\'a0 \'a0 = bid=>\{ if(!newChal.trim()) return; const c=\{id:Date.now(),text:newChal.trim(),solved:false,solution:"",date:new Date().toLocaleDateString("ar-SA")\}; upC(\{...challenges,[bid]:[...(challenges[bid]||[]),c]\}); setNewChal(""); setNewChalSol(""); showToast("\uc0\u55356 \u57263  \u1578 \u1605  \u1578 \u1587 \u1580 \u1610 \u1604  \u1575 \u1604 \u1578 \u1581 \u1583 \u1610 "); \};\cb1 \
+\cb2 \'a0 const toggleSolv = (bid,id)=>upC(\{...challenges,[bid]:challenges[bid].map(c=>c.id===id?\{...c,solved:!c.solved\}:c)\});\cb1 \
+\cb2 \'a0 const saveSol\'a0 \'a0 = (bid,id,txt)=>\{ if(!txt?.trim()) return; upC(\{...challenges,[bid]:challenges[bid].map(c=>c.id===id?\{...c,solution:txt.trim(),solved:true\}:c)\}); setSolInput(p=>(\{...p,[id]:""\})); showToast("\uc0\u55357 \u56481  \u1578 \u1605  \u1581 \u1601 \u1592  \u1575 \u1604 \u1581 \u1604 "); \};\cb1 \
+\cb2 \'a0 const delChal\'a0 \'a0 = (bid,id)=>upC(\{...challenges,[bid]:challenges[bid].filter(c=>c.id!==id)\});\cb1 \
+\
+\cb2 \'a0 const cycleStatus = bid=>\{ const ids=STATUS_OPT.map(s=>s.id); const cur=status[bid]||"none"; upSt(\{...status,[bid]:ids[(ids.indexOf(cur)+1)%ids.length]\}); showToast("\uc0\u1578 \u1605  \u10003 "); \};\cb1 \
+\
+\cb2 \'a0 // reminders\cb1 \
+\cb2 \'a0 const addReminder = ()=>\{ if(!newRem.title.trim()||!newRem.date) return; upRem([...reminders,\{...newRem,id:Date.now(),done:false\}]); setNewRem(\{title:"",date:"",time:"",hijri:false\}); showToast("\uc0\u55357 \u56596  \u1578 \u1605  \u1573 \u1590 \u1575 \u1601 \u1577  \u1575 \u1604 \u1578 \u1584 \u1603 \u1610 \u1585 "); \};\cb1 \
+\cb2 \'a0 const toggleRem\'a0\'a0 = id=>upRem(reminders.map(r=>r.id===id?\{...r,done:!r.done\}:r));\cb1 \
+\cb2 \'a0 const delRem\'a0 \'a0 \'a0 = id=>upRem(reminders.filter(r=>r.id!==id));\cb1 \
+\cb2 \'a0 const todayRems\'a0\'a0 = reminders.filter(r=>r.date===now.toISOString().slice(0,10)&&!r.done);\cb1 \
+\
+\cb2 \'a0 // summary\cb1 \
+\cb2 \'a0 const weeklyVisits\'a0\'a0 = BRANCHES.reduce((a,b)=>a+DAYS_S.filter((_,i)=>schedule[b.id]?.[i]).length,0);\cb1 \
+\cb2 \'a0 const totalOpenChals = BRANCHES.reduce((a,b)=>a+(challenges[b.id]?.filter(c=>!c.solved).length||0),0);\cb1 \
+\cb2 \'a0 const stableCount\'a0 \'a0 = BRANCHES.filter(b=>status[b.id]==="stable").length;\cb1 \
+\cb2 \'a0 const restructCount\'a0 = BRANCHES.filter(b=>status[b.id]==="restructure").length;\cb1 \
+\cb2 \'a0 const filtered\'a0\'a0 \'a0 \'a0 = region==="all"?BRANCHES:BRANCHES.filter(b=>b.region===region);\cb1 \
+\cb2 \'a0 const selBranch\'a0 \'a0 \'a0 = activeBid?BRANCHES.find(b=>b.id===activeBid):null;\cb1 \
+\cb2 \'a0 const maxBar\'a0\'a0 \'a0 \'a0 \'a0 = Math.max(...monthlyData.map(m=>m.count),1);\cb1 \
+\
+\cb2 \'a0 const openModal = (bid,type)=>\{ setActiveBid(bid); setModal(type); if(type==="notes") setNoteInput(notes[bid]||""); \};\cb1 \
+\cb2 \'a0 const closeModal = ()=>\{ setModal(null); setActiveBid(null); setNewTask(""); setNewChal(""); \};\cb1 \
+\
+\cb2 \'a0 // icon button style\cb1 \
+\cb2 \'a0 const ib = (bg,border,sz=27)=>(\{ position:"relative",cursor:"pointer",width:sz,height:sz,borderRadius:7,background:bg,display:"flex",alignItems:"center",justifyContent:"center",border:`1px solid $\{border\}`,flexShrink:0 \});\cb1 \
+\cb2 \'a0 const bdg = bg=>(\{ position:"absolute",top:-4,left:-4,background:bg,color:"#fff",borderRadius:"50%",width:14,height:14,fontSize:9,fontWeight:900,display:"flex",alignItems:"center",justifyContent:"center" \});\cb1 \
+\cb2 \'a0 const tabBtn = active=>(\{ flex:1,border:"none",borderRadius:8,padding:"7px 0",fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"Cairo,sans-serif", background:active?"#fff":"transparent", color:active?G.accentDk:"rgba(255,255,255,0.8)", boxShadow:active?"0 2px 8px rgba(0,0,0,0.12)":"none", transition:"all 0.2s" \});\cb1 \
+\
+\cb2 \'a0 return (\cb1 \
+\cb2 \'a0 \'a0 <div style=\{\{fontFamily:"'Cairo',sans-serif",direction:"rtl",background:G.bg,minHeight:"100vh",maxWidth:430,margin:"0 auto"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 <link href="{\field{\*\fldinst{HYPERLINK "https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;900&display=swap"}}{\fldrslt \cf3 \ul \ulc3 https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;900&display=swap}}" rel="stylesheet"/>\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  HEADER \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 <div style=\{\{background:G.grad,padding:"14px 16px 12px",position:"sticky",top:0,zIndex:50,boxShadow:"0 4px 20px rgba(0,0,0,0.25)"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \{/* date row */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:10,color:"rgba(255,255,255,0.6)",lineHeight:1.5\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div>\{todayStr\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div>\{todayHijri\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{todayRems.length>0&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:"rgba(251,191,36,0.25)",border:"1px solid rgba(251,191,36,0.5)",borderRadius:8,padding:"4px 10px",fontSize:10,color:"#fde68a",fontWeight:700\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \uc0\u55357 \u56596  \{todayRems.length\} \u1578 \u1584 \u1603 \u1610 \u1585  \u1575 \u1604 \u1610 \u1608 \u1605 \cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 )\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \'a0 \{/* motivation */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:"rgba(255,255,255,0.08)",borderRadius:10,padding:"8px 12px",marginBottom:10,fontSize:11,color:"rgba(255,255,255,0.85)",lineHeight:1.5,borderRight:"3px solid rgba(255,255,255,0.3)"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{MOTIVATIONS[motivIdx]\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \'a0 \{/* name + title */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:10\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:9,fontWeight:700,color:"rgba(255,255,255,0.55)",letterSpacing:2\}\}>REGUS \'b7 SAUDI ARABIA</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:20,fontWeight:900,color:"#fff",lineHeight:1.1\}\}>\uc0\u1589 \u1575 \u1604 \u1581  \u1575 \u1604 \u1587 \u1604 \u1608 \u1605 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:10,color:"rgba(255,255,255,0.65)"\}\}>Regional Operations Manager \uc0\u55356 \u57119 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:10,color:"#fbbf24",fontWeight:700,marginTop:1\}\}>The Strongest Operations Manager \uc0\u11088 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",flexDirection:"column",gap:5,alignItems:"flex-end"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:5\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>setTab("visits")\} style=\{\{cursor:"pointer",textAlign:"center",background:"rgba(255,255,255,0.12)",borderRadius:8,padding:"5px 9px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:15,fontWeight:900,color:"#fff"\}\}>\{monthVisits\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:8,color:"rgba(255,255,255,0.6)"\}\}>\uc0\u1575 \u1604 \u1588 \u1607 \u1585 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>setTab("visits")\} style=\{\{cursor:"pointer",textAlign:"center",background:"rgba(255,255,255,0.12)",borderRadius:8,padding:"5px 9px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:15,fontWeight:900,color:"#fff"\}\}>\{yearVisits\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:8,color:"rgba(255,255,255,0.6)"\}\}>\uc0\u1575 \u1604 \u1593 \u1575 \u1605 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{/* summary badges */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:4\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span style=\{\{background:"rgba(34,197,94,0.2)",border:"1px solid rgba(34,197,94,0.4)",borderRadius:6,padding:"2px 7px",fontSize:9,color:"#86efac",fontWeight:700\}\}>\uc0\u9989  \{stableCount\} \u1605 \u1587 \u1578 \u1602 \u1585 </span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{restructCount>0&&<span style=\{\{background:"rgba(249,115,22,0.2)",border:"1px solid rgba(249,115,22,0.4)",borderRadius:6,padding:"2px 7px",fontSize:9,color:"#fdba74",fontWeight:700\}\}>\uc0\u55357 \u56580  \{restructCount\} \u1607 \u1610 \u1603 \u1604 \u1577 </span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{totalOpenChals>0&&<span style=\{\{background:"rgba(251,191,36,0.2)",border:"1px solid rgba(251,191,36,0.4)",borderRadius:6,padding:"2px 7px",fontSize:9,color:"#fde68a",fontWeight:700\}\}>\uc0\u55356 \u57263  \{totalOpenChals\}</span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \'a0 \{/* tabs */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:4,background:"rgba(255,255,255,0.12)",borderRadius:10,padding:3\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{[\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{id:"branches",l:"\uc0\u55356 \u57314  \u1575 \u1604 \u1601 \u1585 \u1608 \u1593 "\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{id:"schedule",l:"\uc0\u55357 \u56517  \u1575 \u1604 \u1580 \u1583 \u1608 \u1604 "\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{id:"visits",\'a0 l:"\uc0\u55357 \u56522  \u1575 \u1604 \u1586 \u1610 \u1575 \u1585 \u1575 \u1578 "\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{id:"calendar",l:"\uc0\u55357 \u56518  \u1575 \u1604 \u1578 \u1602 \u1608 \u1610 \u1605 "\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{id:"summary", l:"\uc0\u55357 \u56523  \u1605 \u1604 \u1582 \u1589 "\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 ].map(t=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <button key=\{t.id\} onClick=\{()=>setTab(t.id)\} style=\{tabBtn(tab===t.id)\}>\{t.l\}</button>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 </div>\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  BRANCHES TAB \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \{tab==="branches"&&<>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:4,padding:"10px 10px 6px",overflowX:"auto"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{REGIONS.map(r=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <button key=\{r.id\} onClick=\{()=>setRegion(r.id)\} style=\{\{background:region===r.id?G.accentDk:"#fff",color:region===r.id?"#fff":G.sub,border:`1px solid $\{region===r.id?"transparent":G.border\}`,borderRadius:20,padding:"5px 12px",fontSize:11,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap",fontFamily:"Cairo,sans-serif",boxShadow:region===r.id?"0 2px 8px rgba(0,0,0,0.2)":"none"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{r.label\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </button>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{padding:"4px 8px 110px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{CITIES.map(city=>\{\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const cb=filtered.filter(b=>b.city===city); if(!cb.length) return null;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 return(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{city\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:10,fontWeight:700,color:G.slate,padding:"10px 4px 5px",display:"flex",alignItems:"center",gap:6\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{height:1,flex:1,background:"#e2e5ea"\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span>\{city\}</span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{height:1,width:12,background:"#e2e5ea"\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{cb.map(b=>\{\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const bDays=schedule[b.id]||\{\};\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const done=tasks[b.id]?.filter(t=>t.done).length||0;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const total=tasks[b.id]?.length||0;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const openC=challenges[b.id]?.filter(c=>!c.solved).length||0;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const bSt=STATUS_OPT.find(s=>s.id===(status[b.id]||"none"));\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const hasNote=!!(notes[b.id]?.trim());\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const mV=branchMV(b.id);\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const vDays=DAYS_S.filter((_,i)=>bDays[i]).length;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 return(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{b.id\} style=\{\{background:G.white,borderRadius:11,marginBottom:7,overflow:"hidden",border:`1px solid $\{G.border\}`,boxShadow:"0 1px 4px rgba(0,0,0,0.06)"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",alignItems:"center",padding:"10px 8px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{flex:"0 0 120px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:12,fontWeight:700,color:G.text\}\}>\{b.name\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:3,marginTop:3,flexWrap:"wrap"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{bSt.id!=="none"&&<span style=\{\{fontSize:9,color:bSt.color,background:bSt.bg,borderRadius:10,padding:"1px 6px",fontWeight:700\}\}>\{bSt.label\}</span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{mV>0&&<span style=\{\{fontSize:9,color:G.slate,background:G.slateLt,borderRadius:10,padding:"1px 6px",fontWeight:700\}\}>\uc0\u55357 \u56525 \{mV\}</span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{DAYS_S.map((_,i)=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{i\} style=\{\{flex:1,display:"flex",justifyContent:"center"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>\{toggleDay(b.id,i);showToast(bDays[i]?"\uc0\u1573 \u1604 \u1594 \u1575 \u1569  \u10003 ":DAYS_F[i]+" \u10003 ");\}\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 style=\{\{width:25,height:25,borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",background:bDays[i]?G.accentDk:"#f4f5f7",border:bDays[i]?"none":`1px solid $\{G.border\}`,transition:"all 0.12s"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{bDays[i]&&<span style=\{\{color:"#fff",fontSize:12,fontWeight:900\}\}>\uc0\u10003 </span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{width:120,display:"flex",gap:3,justifyContent:"flex-end",paddingRight:2\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>cycleStatus(b.id)\} style=\{ib(bSt.bg,bSt.dot)\}><span style=\{\{fontSize:11\}\}>\{bSt.id==="stable"?"\uc0\u9989 ":bSt.id==="restructure"?"\u55357 \u56580 ":"\u9675 "\}</span></div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>openModal(b.id,"tasks")\} style=\{ib(done===total?G.greenLt:"#f4f5f7",done===total?G.green:G.border)\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span style=\{\{fontSize:11\}\}>\uc0\u55357 \u56523 </span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{done<total&&<span style=\{bdg(G.accent)\}>\{total-done\}</span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>openModal(b.id,"challenges")\} style=\{ib(openC>0?G.amberLt:"#f4f5f7",openC>0?G.amber:G.border)\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span style=\{\{fontSize:11\}\}>\uc0\u55356 \u57263 </span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{openC>0&&<span style=\{bdg(G.amber)\}>\{openC\}</span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>openModal(b.id,"notes")\} style=\{ib(hasNote?G.indigoLt:"#f4f5f7",hasNote?G.indigo:G.border)\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span style=\{\{fontSize:11\}\}>\uc0\u55357 \u56541 </span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{vDays>0&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:"#f8f9fa",padding:"3px 10px",fontSize:9,color:G.slate,fontWeight:700,borderTop:`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{DAYS_F.filter((_,i)=>bDays[i]).join(" \'b7 ")\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 )\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 );\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 );\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 </>\}\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  SCHEDULE TAB \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \{tab==="schedule"&&<>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:G.white,padding:"7px 10px 5px",borderBottom:`1px solid $\{G.border\}`,display:"flex",alignItems:"center",position:"sticky",top:120,zIndex:30\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{flex:"0 0 120px",fontSize:10,fontWeight:700,color:"#aab"\}\}>\uc0\u1575 \u1604 \u1601 \u1585 \u1593 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{DAYS_S.map((d,i)=><div key=\{i\} style=\{\{flex:1,textAlign:"center",fontSize:10,fontWeight:700,color:"#778"\}\}>\{d\}</div>)\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{width:120\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{padding:"6px 8px 110px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{CITIES.map(city=>\{\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const cb=BRANCHES.filter(b=>b.city===city); if(!cb.length) return null;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 return(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{city\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:10,fontWeight:700,color:G.slate,padding:"8px 4px 4px"\}\}>\{city\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{cb.map(b=>\{\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const bDays=schedule[b.id]||\{\};\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const vDays=DAYS_S.filter((_,i)=>bDays[i]).length;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const bSt=STATUS_OPT.find(s=>s.id===(status[b.id]||"none"));\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 return(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{b.id\} style=\{\{background:G.white,borderRadius:10,marginBottom:6,overflow:"hidden",border:`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",alignItems:"center",padding:"9px 8px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{flex:"0 0 120px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:12,fontWeight:700,color:G.text\}\}>\{b.name\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{bSt.id!=="none"&&<span style=\{\{fontSize:9,color:bSt.color,background:bSt.bg,borderRadius:10,padding:"1px 6px",fontWeight:700,marginTop:2,display:"inline-block"\}\}>\{bSt.label\}</span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{DAYS_S.map((_,i)=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{i\} style=\{\{flex:1,display:"flex",justifyContent:"center"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>toggleDay(b.id,i)\} style=\{\{width:26,height:26,borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",background:bDays[i]?G.accentDk:"#f4f5f7",border:bDays[i]?"none":`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{bDays[i]&&<span style=\{\{color:"#fff",fontSize:12\}\}>\uc0\u10003 </span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{width:120\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{vDays>0&&<div style=\{\{background:"#f8f9fa",padding:"3px 10px",fontSize:9,color:G.slate,fontWeight:700,borderTop:`1px solid $\{G.border\}`\}\}>\{DAYS_F.filter((_,i)=>bDays[i]).join(" \'b7 ")\}</div>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 );\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 );\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 </>\}\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  VISITS TAB \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \{tab==="visits"&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{padding:"12px 12px 110px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:6,marginBottom:12\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{[\{id:"month",l:"\uc0\u55357 \u56517  \u1607 \u1584 \u1575  \u1575 \u1604 \u1588 \u1607 \u1585 "\},\{id:"year",l:"\u55357 \u56522  \u1607 \u1584 \u1575  \u1575 \u1604 \u1593 \u1575 \u1605 "\}].map(v=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <button key=\{v.id\} onClick=\{()=>setStatsView(v.id)\} style=\{\{flex:1,background:statsView===v.id?G.accentDk:"#fff",color:statsView===v.id?"#fff":G.sub,border:`1px solid $\{statsView===v.id?"transparent":G.border\}`,borderRadius:9,padding:"8px 0",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"Cairo,sans-serif"\}\}>\{v.l\}</button>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:G.grad,borderRadius:14,padding:"20px",marginBottom:12,textAlign:"center",boxShadow:"0 4px 20px rgba(0,0,0,0.2)"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:10,color:"rgba(255,255,255,0.6)",marginBottom:4\}\}>\{statsView==="month"?`$\{MONTHS_AR[curMonth]\} $\{curYear\}`:`\uc0\u1573 \u1580 \u1605 \u1575 \u1604 \u1610  $\{curYear\}`\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:52,fontWeight:900,color:"#fff",lineHeight:1\}\}>\{statsView==="month"?monthVisits:yearVisits\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:11,color:"rgba(255,255,255,0.65)",marginTop:4\}\}>\uc0\u1586 \u1610 \u1575 \u1585 \u1577  \u1605 \u1610 \u1583 \u1575 \u1606 \u1610 \u1577  \u55357 \u56525 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{statsView==="year"&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:G.white,borderRadius:12,padding:"14px",marginBottom:12,border:`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:11,fontWeight:700,color:G.sub,marginBottom:10\}\}>\uc0\u55357 \u56522  \u1588 \u1607 \u1585 \u1610 \u1575 \u1611  \'97 \{curYear\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:3,alignItems:"flex-end",height:80\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{monthlyData.map((m,i)=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{i\} style=\{\{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:2\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:8,color:"#aab"\}\}>\{m.count>0?m.count:""\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{width:"100%",background:i===curMonth?G.accentDk:"#d1d5db",borderRadius:"3px 3px 0 0",height:`$\{Math.max((m.count/maxBar)*60,m.count>0?4:0)\}px`\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:7,color:i===curMonth?G.accentDk:"#9ca3af",fontWeight:i===curMonth?900:400\}\}>\{MONTHS_AR[i].slice(0,3)\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 )\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{statsView==="month"&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:G.white,borderRadius:12,padding:"14px",border:`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:11,fontWeight:700,color:G.sub,marginBottom:10\}\}>\{MONTHS_AR[curMonth]\} \'97 \uc0\u1578 \u1601 \u1589 \u1610 \u1604  \u1575 \u1604 \u1601 \u1585 \u1608 \u1593 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{BRANCHES.map(b=>\{ const cnt=branchMV(b.id); if(!cnt) return null; return(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{b.id\} style=\{\{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 0",borderBottom:`1px solid #f3f4f6`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div><div style=\{\{fontSize:12,fontWeight:700,color:G.text\}\}>\{b.name\}</div><div style=\{\{fontSize:10,color:"#aab"\}\}>\{b.city\}</div></div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:16,fontWeight:900,color:G.accentDk\}\}>\{cnt\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 );\})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{monthVisits===0&&<div style=\{\{textAlign:"center",color:"#ccc",fontSize:13,padding:"20px 0"\}\}>\uc0\u1604 \u1575  \u1578 \u1608 \u1580 \u1583  \u1586 \u1610 \u1575 \u1585 \u1575 \u1578  \u1605 \u1587 \u1580 \u1604 \u1577 </div>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 )\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 )\}\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  CALENDAR TAB \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \{tab==="calendar"&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{padding:"12px 12px 110px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{/* date display */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:G.grad,borderRadius:14,padding:"16px",marginBottom:12,boxShadow:"0 4px 20px rgba(0,0,0,0.2)"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:11,color:"rgba(255,255,255,0.6)",marginBottom:2\}\}>\uc0\u55357 \u56517  \u1575 \u1604 \u1610 \u1608 \u1605 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:16,fontWeight:900,color:"#fff",marginBottom:4\}\}>\{todayStr\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:12,color:"rgba(255,255,255,0.75)",background:"rgba(255,255,255,0.1)",borderRadius:8,padding:"6px 10px",display:"inline-block"\}\}>\uc0\u55356 \u57113  \{todayHijri\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{/* add reminder */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:G.white,borderRadius:12,padding:"14px",marginBottom:12,border:`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:12,fontWeight:700,color:G.text,marginBottom:12\}\}>\uc0\u55357 \u56596  \u1573 \u1590 \u1575 \u1601 \u1577  \u1578 \u1584 \u1603 \u1610 \u1585 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <input placeholder="\uc0\u1593 \u1606 \u1608 \u1575 \u1606  \u1575 \u1604 \u1578 \u1584 \u1603 \u1610 \u1585 ..." value=\{newRem.title\} onChange=\{e=>setNewRem(\{...newRem,title:e.target.value\})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 style=\{\{width:"100%",background:"#f8f9fa",border:`1px solid $\{G.border\}`,borderRadius:9,padding:"9px 12px",fontSize:13,fontFamily:"Cairo,sans-serif",color:G.text,direction:"rtl",outline:"none",marginBottom:8,boxSizing:"border-box"\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:6,marginBottom:8\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <input type="date" value=\{newRem.date\} onChange=\{e=>setNewRem(\{...newRem,date:e.target.value\})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 style=\{\{flex:1,background:"#f8f9fa",border:`1px solid $\{G.border\}`,borderRadius:9,padding:"8px 10px",fontSize:12,fontFamily:"Cairo,sans-serif",color:G.text,outline:"none"\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <input type="time" value=\{newRem.time\} onChange=\{e=>setNewRem(\{...newRem,time:e.target.value\})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 style=\{\{width:80,background:"#f8f9fa",border:`1px solid $\{G.border\}`,borderRadius:9,padding:"8px 8px",fontSize:12,fontFamily:"Cairo,sans-serif",color:G.text,outline:"none"\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <button onClick=\{addReminder\} style=\{\{width:"100%",background:G.grad,border:"none",borderRadius:9,padding:"10px",color:"#fff",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"Cairo,sans-serif",boxShadow:"0 2px 8px rgba(0,0,0,0.2)"\}\}>\cb1 \
+\pard\pardeftab720\rtlpar\qr\partightenfactor0
+\cf0 \cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \uc0\u10133  \u1573 \u1590 \u1575 \u1601 \u1577  \u1575 \u1604 \u1578 \u1584 \u1603 \u1610 \u1585 \cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </button>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{/* reminders list */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{background:G.white,borderRadius:12,padding:"14px",border:`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:12,fontWeight:700,color:G.text,marginBottom:10\}\}>\uc0\u55357 \u56523  \u1575 \u1604 \u1578 \u1584 \u1603 \u1610 \u1585 \u1575 \u1578  (\{reminders.filter(r=>!r.done).length\} \u1606 \u1588 \u1591 \u1577 )</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{reminders.length===0&&<div style=\{\{textAlign:"center",color:"#ccc",fontSize:13,padding:"16px 0"\}\}>\uc0\u1604 \u1575  \u1578 \u1608 \u1580 \u1583  \u1578 \u1584 \u1603 \u1610 \u1585 \u1575 \u1578 </div>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{reminders.sort((a,b)=>a.date>b.date?1:-1).map(r=>\{\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const isToday=r.date===now.toISOString().slice(0,10);\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const isPast=r.date<now.toISOString().slice(0,10)&&!r.done;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 return(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{r.id\} style=\{\{display:"flex",gap:10,alignItems:"center",padding:"9px 0",borderBottom:`1px solid #f3f4f6`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>toggleRem(r.id)\} style=\{\{width:22,height:22,borderRadius:6,cursor:"pointer",flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",background:r.done?G.accentDk:"#f4f5f7",border:r.done?"none":`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{r.done&&<span style=\{\{color:"#fff",fontSize:11\}\}>\uc0\u10003 </span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{flex:1\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:13,fontWeight:600,color:r.done?"#aaa":G.text,textDecoration:r.done?"line-through":"none"\}\}>\{r.title\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:10,marginTop:1\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span style=\{\{color:isToday?"#16a34a":isPast?"#dc2626":"#6b7280",fontWeight:isToday||isPast?700:400\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{isToday?"\uc0\u9889  \u1575 \u1604 \u1610 \u1608 \u1605 ":isPast?"\u9888 \u65039  \u1605 \u1606 \u1578 \u1607 \u1610 ":r.date\} \{r.time&&`\'b7 $\{r.time\}`\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span onClick=\{()=>delRem(r.id)\} style=\{\{color:"#ccc",cursor:"pointer",fontSize:15\}\}>\uc0\u10005 </span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 );\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 )\}\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  SUMMARY TAB \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \{tab==="summary"&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{padding:"12px 12px 110px"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{/* top stats */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{[\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{label:"\uc0\u1573 \u1580 \u1605 \u1575 \u1604 \u1610  \u1575 \u1604 \u1601 \u1585 \u1608 \u1593  \u55356 \u57314 ",val:BRANCHES.length,color:G.accentDk,bg:G.slateLt\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{label:"\uc0\u9989  \u1605 \u1587 \u1578 \u1602 \u1585 ",val:stableCount,color:G.green,bg:G.greenLt\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{label:"\uc0\u55357 \u56580  \u1573 \u1593 \u1575 \u1583 \u1577  \u1607 \u1610 \u1603 \u1604 \u1577 ",val:restructCount,color:G.amber,bg:G.amberLt\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{label:"\uc0\u55356 \u57263  \u1578 \u1581 \u1583 \u1610 \u1575 \u1578  \u1605 \u1601 \u1578 \u1608 \u1581 \u1577 ",val:totalOpenChals,color:G.amber,bg:G.amberLt\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{label:"\uc0\u55357 \u56517  \u1586 \u1610 \u1575 \u1585 \u1575 \u1578  \u1575 \u1604 \u1588 \u1607 \u1585 ",val:monthVisits,color:G.accentDk,bg:G.slateLt\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{label:"\uc0\u55357 \u56522  \u1586 \u1610 \u1575 \u1585 \u1575 \u1578  \u1575 \u1604 \u1593 \u1575 \u1605 ",val:yearVisits,color:G.accentDk,bg:G.slateLt\},\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 ].map((s,i)=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{i\} style=\{\{background:G.white,borderRadius:12,padding:"14px",border:`1px solid $\{G.border\}`,textAlign:"center",boxShadow:"0 1px 4px rgba(0,0,0,0.05)"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:28,fontWeight:900,color:s.color\}\}>\{s.val\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:11,color:G.sub,marginTop:3\}\}>\{s.label\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{/* by region */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{["riyadh","jeddah","east","tabuk"].map(reg=>\{\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const rb=BRANCHES.filter(b=>b.region===reg);\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const rLabel=\{riyadh:"\uc0\u55356 \u57305 \u65039  \u1575 \u1604 \u1585 \u1610 \u1575 \u1590 ",jeddah:"\u55356 \u57098  \u1580 \u1583 \u1577 ",east:"\u9889  \u1575 \u1604 \u1588 \u1585 \u1602 \u1610 \u1577 ",tabuk:"\u55356 \u57141  \u1578 \u1576 \u1608 \u1603 "\}[reg];\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const rStable=rb.filter(b=>status[b.id]==="stable").length;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 const rRestr=rb.filter(b=>status[b.id]==="restructure").length;\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 return(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{reg\} style=\{\{background:G.white,borderRadius:12,padding:"14px",marginBottom:10,border:`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:14,fontWeight:900,color:G.text\}\}>\{rLabel\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:12,fontWeight:700,color:G.slate\}\}>\{rb.length\} \uc0\u1601 \u1585 \u1593 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:6,flexWrap:"wrap"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{rStable>0&&<span style=\{\{background:G.greenLt,color:G.green,borderRadius:20,padding:"3px 10px",fontSize:11,fontWeight:700\}\}>\uc0\u9989  \{rStable\} \u1605 \u1587 \u1578 \u1602 \u1585 </span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{rRestr>0&&<span style=\{\{background:G.amberLt,color:G.amber,borderRadius:20,padding:"3px 10px",fontSize:11,fontWeight:700\}\}>\uc0\u55357 \u56580  \{rRestr\} \u1607 \u1610 \u1603 \u1604 \u1577 </span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{(rb.length-rStable-rRestr)>0&&<span style=\{\{background:G.slateLt,color:G.slate,borderRadius:20,padding:"3px 10px",fontSize:11,fontWeight:700\}\}>\uc0\u11036  \{rb.length-rStable-rRestr\} \u1594 \u1610 \u1585  \u1605 \u1581 \u1583 \u1583 </span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{marginTop:10\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{rb.map(b=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{b.id\} style=\{\{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"5px 0",borderBottom:`1px solid #f3f4f6`,fontSize:11\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span style=\{\{color:G.text,fontWeight:600\}\}>\{b.name\}</span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span style=\{\{color:G.sub\}\}>\{b.city\}</span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 );\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 )\}\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  BOTTOM BAR \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 <div style=\{\{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:430,background:G.accentDk,padding:"9px 16px 18px",zIndex:40,boxShadow:"0 -2px 20px rgba(0,0,0,0.3)"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",justifyContent:"space-around",alignItems:"center"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{DAYS_S.map((d,i)=>\{ const count=BRANCHES.filter(b=>schedule[b.id]?.[i]).length; return(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{i\} style=\{\{textAlign:"center"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:14,fontWeight:900,color:count>0?"#e5e7eb":"#4b5563"\}\}>\{count\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:9,color:"#6b7280",marginTop:1\}\}>\{d\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 );\})\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{width:1,background:"#374151",height:28\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{textAlign:"center"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:12,fontWeight:900,color:"#e5e7eb"\}\}>\{weeklyVisits\} \uc0\u55357 \u56517 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:9,color:"#6b7280",marginTop:1\}\}>\{monthVisits\} \uc0\u1588 \u1607 \u1585 \u1610 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 </div>\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  TASKS MODAL \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \{modal==="tasks"&&selBranch&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <Sheet onClose=\{closeModal\} title=\{`\uc0\u55357 \u56523  $\{selBranch.name\}`\} sub=\{`$\{selBranch.city\} \'b7 $\{tasks[activeBid]?.filter(t=>t.done).length||0\}/$\{tasks[activeBid]?.length||0\} \u1605 \u1603 \u1578 \u1605 \u1604 \u1577 `\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{tasks[activeBid]?.map((t,i)=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{i\} style=\{\{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderBottom:`1px solid #f3f4f6`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>toggleTask(activeBid,i)\} style=\{\{width:23,height:23,borderRadius:6,cursor:"pointer",flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",background:t.done?G.accentDk:"#f4f5f7",border:t.done?"none":`1px solid $\{G.border\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{t.done&&<span style=\{\{color:"#fff",fontSize:12\}\}>\uc0\u10003 </span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span style=\{\{flex:1,fontSize:13,color:t.done?"#bbb":G.text,textDecoration:t.done?"line-through":"none"\}\}>\{t.text\}</span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span onClick=\{()=>delTask(activeBid,i)\} style=\{\{color:"#ccc",cursor:"pointer",fontSize:15\}\}>\uc0\u10005 </span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:7,marginTop:14\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <input placeholder="\uc0\u1571 \u1590 \u1601  \u1605 \u1607 \u1605 \u1577 ..." value=\{newTask\} onChange=\{e=>setNewTask(e.target.value)\} onKeyDown=\{e=>e.key==="Enter"&&addTask(activeBid)\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 style=\{\{flex:1,background:"#f8f9fa",border:`1px solid $\{G.border\}`,borderRadius:9,padding:"9px 12px",fontSize:13,fontFamily:"Cairo,sans-serif",color:G.text,direction:"rtl",outline:"none"\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <button onClick=\{()=>addTask(activeBid)\} style=\{\{background:G.accentDk,border:"none",borderRadius:9,padding:"9px 15px",color:"#fff",fontSize:18,cursor:"pointer"\}\}>+</button>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </Sheet>\cb1 \
+\cb2 \'a0 \'a0 \'a0 )\}\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  CHALLENGES MODAL \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \{modal==="challenges"&&selBranch&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <Sheet onClose=\{closeModal\} title=\{`\uc0\u55356 \u57263  \u1578 \u1581 \u1583 \u1610 \u1575 \u1578  $\{selBranch.name\}`\} sub=\{selBranch.city\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{!(challenges[activeBid]?.length)&&<div style=\{\{textAlign:"center",color:"#ccc",fontSize:13,padding:"14px 0"\}\}>\uc0\u1604 \u1575  \u1578 \u1608 \u1580 \u1583  \u1578 \u1581 \u1583 \u1610 \u1575 \u1578  \u1604 \u1607 \u1584 \u1575  \u1575 \u1604 \u1601 \u1585 \u1593 </div>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{(challenges[activeBid]||[]).map(c=>(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{c.id\} style=\{\{background:c.solved?"#f0fdf4":"#fffbeb",border:`1px solid $\{c.solved?"#86efac":"#fcd34d"\}`,borderRadius:10,padding:11,marginBottom:9\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:9,alignItems:"flex-start"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div onClick=\{()=>toggleSolv(activeBid,c.id)\} style=\{\{width:21,height:21,borderRadius:5,flexShrink:0,marginTop:1,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",background:c.solved?G.green:"#fff",border:c.solved?"none":`1px solid $\{G.amber\}`\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{c.solved&&<span style=\{\{color:"#fff",fontSize:11\}\}>\uc0\u10003 </span>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{flex:1\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:13,color:c.solved?"#aaa":G.text,textDecoration:c.solved?"line-through":"none"\}\}>\{c.text\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:10,color:"#ccc",marginTop:2\}\}>\{c.date\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{c.solution&&<div style=\{\{background:G.greenLt,border:"1px solid #86efac",borderRadius:7,padding:"6px 9px",marginTop:6,fontSize:12,color:G.green\}\}>\uc0\u55357 \u56481  \{c.solution\}</div>\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{/* optional solution input */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{!c.solved&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{marginTop:8\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:10,color:G.sub,marginBottom:4\}\}>\uc0\u55357 \u56481  \u1573 \u1590 \u1575 \u1601 \u1577  \u1581 \u1604  (\u1575 \u1582 \u1578 \u1610 \u1575 \u1585 \u1610 )</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:6\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <input placeholder="\uc0\u1575 \u1603 \u1578 \u1576  \u1575 \u1604 \u1581 \u1604 ..." value=\{solInput[c.id]||""\} onChange=\{e=>setSolInput(p=>(\{...p,[c.id]:e.target.value\}))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 style=\{\{flex:1,background:"#fff",border:`1px solid $\{G.amber\}88`,borderRadius:7,padding:"7px 10px",fontSize:12,fontFamily:"Cairo,sans-serif",color:G.text,direction:"rtl",outline:"none"\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <button onClick=\{()=>saveSol(activeBid,c.id,solInput[c.id])\} style=\{\{background:G.green,border:"none",borderRadius:7,padding:"7px 11px",color:"#fff",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"Cairo,sans-serif"\}\}>\uc0\u1581 \u1601 \u1592 </button>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 )\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <span onClick=\{()=>delChal(activeBid,c.id)\} style=\{\{color:"#ccc",cursor:"pointer",fontSize:15\}\}>\uc0\u10005 </span>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 ))\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <div style=\{\{display:"flex",gap:7,marginTop:12\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <input placeholder="\uc0\u1575 \u1603 \u1578 \u1576  \u1575 \u1604 \u1578 \u1581 \u1583 \u1610 ..." value=\{newChal\} onChange=\{e=>setNewChal(e.target.value)\} onKeyDown=\{e=>e.key==="Enter"&&addChal(activeBid)\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 style=\{\{flex:1,background:"#fffdf0",border:`1px solid $\{G.amber\}88`,borderRadius:9,padding:"9px 12px",fontSize:13,fontFamily:"Cairo,sans-serif",color:G.text,direction:"rtl",outline:"none"\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <button onClick=\{()=>addChal(activeBid)\} style=\{\{background:G.amber,border:"none",borderRadius:9,padding:"9px 15px",color:"#fff",fontSize:18,cursor:"pointer"\}\}>+</button>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </Sheet>\cb1 \
+\cb2 \'a0 \'a0 \'a0 )\}\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{/* \uc0\u9552 \u9552  NOTES MODAL \u9552 \u9552  */\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \{modal==="notes"&&selBranch&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <Sheet onClose=\{closeModal\} title=\{`\uc0\u55357 \u56541  \u1605 \u1604 \u1575 \u1581 \u1592 \u1575 \u1578  $\{selBranch.name\}`\} sub=\{selBranch.city\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <textarea value=\{noteInput\} onChange=\{e=>setNoteInput(e.target.value)\} placeholder="\uc0\u1575 \u1603 \u1578 \u1576  \u1605 \u1604 \u1575 \u1581 \u1592 \u1575 \u1578 \u1603  \u1607 \u1606 \u1575 ..."\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 style=\{\{width:"100%",background:"#f8f9fa",border:`1px solid $\{G.border\}`,borderRadius:10,padding:"12px",fontSize:13,fontFamily:"Cairo,sans-serif",color:G.text,resize:"none",height:130,boxSizing:"border-box",direction:"rtl",outline:"none",lineHeight:1.7\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 <button onClick=\{()=>\{upN(\{...notes,[activeBid]:noteInput\});showToast("\uc0\u55357 \u56541  \u1578 \u1605  \u1575 \u1604 \u1581 \u1601 \u1592 ");closeModal();\}\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 style=\{\{width:"100%",background:G.grad,border:"none",borderRadius:10,padding:"12px",color:"#fff",fontSize:14,fontWeight:700,cursor:"pointer",marginTop:10,fontFamily:"Cairo,sans-serif",boxShadow:"0 2px 10px rgba(0,0,0,0.2)"\}\}>\cb1 \
+\pard\pardeftab720\rtlpar\qr\partightenfactor0
+\cf0 \cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \uc0\u1581 \u1601 \u1592  \u1575 \u1604 \u1605 \u1604 \u1575 \u1581 \u1592 \u1577  \u10003 \cb1 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \cb2 \'a0 \'a0 \'a0 \'a0 \'a0 </button>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </Sheet>\cb1 \
+\cb2 \'a0 \'a0 \'a0 )\}\cb1 \
+\
+\cb2 \'a0 \'a0 \'a0 \{toast&&(\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{position:"fixed",top:16,left:"50%",transform:"translateX(-50%)",background:G.accentDk,color:"#fff",borderRadius:9,padding:"8px 18px",fontSize:13,fontWeight:700,zIndex:999,boxShadow:"0 4px 16px rgba(0,0,0,0.3)"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \'a0 \{toast\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 )\}\cb1 \
+\cb2 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 );\cb1 \
+\cb2 \}\cb1 \
+\
+\cb2 function Sheet(\{onClose,title,sub,children\})\{\cb1 \
+\cb2 \'a0 return(\cb1 \
+\cb2 \'a0 \'a0 <div style=\{\{position:"fixed",inset:0,background:"rgba(0,0,0,0.55)",zIndex:100,display:"flex",alignItems:"flex-end",justifyContent:"center"\}\} onClick=\{onClose\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 <div onClick=\{e=>e.stopPropagation()\} style=\{\{background:"#fff",borderRadius:"20px 20px 0 0",padding:"18px 16px 34px",width:"100%",maxWidth:430,maxHeight:"82vh",overflowY:"auto"\}\}>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{width:34,height:4,background:"#e2e5ea",borderRadius:10,margin:"0 auto 14px"\}\}/>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:15,fontWeight:900,color:"#111827",marginBottom:2\}\}>\{title\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 <div style=\{\{fontSize:11,color:"#aab",marginBottom:14\}\}>\{sub\}</div>\cb1 \
+\cb2 \'a0 \'a0 \'a0 \'a0 \{children\}\cb1 \
+\cb2 \'a0 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 \'a0 </div>\cb1 \
+\cb2 \'a0 );\cb1 \
+\pard\tx11373\pardeftab720\partightenfactor0
+\cf0 \cb2 \}}
